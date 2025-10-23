@@ -824,14 +824,15 @@ class RabbitMQAPI:
         endpoint = f"queues/{vhost}/{name}"
         self.delete(endpoint, params={"if_unused": if_unused, "if_empty": if_empty})
 
-    def users(self, name: str = None) -> Union[List[UserInfo], UserInfo]:
+    def users(self, name: str=None) ->Union[List[UserInfo], UserInfo]:
+        """TODO: Implement this function"""
         endpoint = "users"
-        if name:
-            endpoint = f"{endpoint}/{name}/"
+        if name is not None:
+            endpoint = f"{endpoint}/{name}"
             response = self.get(endpoint)
             return UserInfo(**response.json())
         response = self.get(endpoint)
-        return [UserInfo(**u) for u in response.json()]
+        return [UserInfo(**ui) for ui in response.json()]
 
     def add_user(self, user: UserSpec):
         endpoint = f"users/{user.name}/"
