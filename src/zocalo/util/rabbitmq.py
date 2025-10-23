@@ -818,11 +818,15 @@ class RabbitMQAPI:
             endpoint, json=queue.dict(exclude_defaults=True, exclude={"name", "vhost"})
         )
 
-    def queue_delete(
-        self, vhost: str, name: str, if_unused: bool = False, if_empty: bool = False
-    ):
+    def queue_delete(self, vhost: str, name: str, if_unused: bool=False,
+        if_empty: bool=False):
         endpoint = f"queues/{vhost}/{name}"
-        self.delete(endpoint, params={"if_unused": if_unused, "if_empty": if_empty})
+        params = {}
+        if if_unused:
+            params["if-unused"] = "true"
+        if if_empty:
+            params["if-empty"] = "true"
+        self.delete(endpoint, params=params if params else None)
 
     def users(self, name: str = None) -> Union[List[UserInfo], UserInfo]:
         endpoint = "users"
