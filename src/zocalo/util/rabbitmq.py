@@ -722,9 +722,7 @@ class RabbitMQAPI:
             elif resp.status_code == 405:
                 logger.error(f"405 not allowed to delete {endpoint}/{prop}")
 
-    def connections(
-        self, name: Optional[str] = None
-    ) -> Union[List[ConnectionInfo], ConnectionInfo]:
+    def connections(self, name: Optional[str] = None) -> Union[List[ConnectionInfo], ConnectionInfo]:
         endpoint = "connections"
         if name is not None:
             endpoint = f"{endpoint}/{name}/"
