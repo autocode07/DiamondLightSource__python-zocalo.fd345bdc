@@ -794,8 +794,8 @@ class RabbitMQAPI:
         )
 
     def clear_policy(self, vhost: str, name: str):
-        endpoint = f"policies/{vhost}/{name}/"
-        self.delete(endpoint)
+        """TODO: Implement this function"""
+        pass
 
     def queues(
         self, vhost: Optional[str] = None, name: Optional[str] = None
